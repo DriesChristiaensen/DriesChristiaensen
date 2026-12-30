@@ -13,6 +13,7 @@
   --custom-light: #A3CCEB;
   --custom-dark: #0c4374;
   --custom-vivid: #0072C7;
+  --custom-text: #5BB4F0; /* accent for text on dark backgrounds */
 }
 
 /*--------------------------------------------------------------
@@ -28,7 +29,7 @@ body {
 body::before {
   content: "";
   position: fixed;
-  background: #040404 url("../img/bg1Mobile.jpg") top right no-repeat;
+  background: linear-gradient(rgba(4, 4, 4, 0.55), rgba(4, 4, 4, 0.55)), #040404 url("../img/bg1Mobile.jpg") top right no-repeat;
   background-size: cover;
   background-position: 50% 75%;
   left: 0;
@@ -40,13 +41,13 @@ body::before {
 }
 @media (min-width: 1024px) {
   body::before {
-    background-image: url("../img/bg1.jpg");
+    background-image: linear-gradient(90deg, rgba(4, 4, 4, 0.8) 0%, rgba(4, 4, 4, 0.55) 45%, rgba(4, 4, 4, 0.1) 75%), url("../img/bg1.jpg");
     background-attachment: fixed;
   }
 }
 
 a {
-  color: var(--custom-vivid);
+  color: var(--custom-text);
   text-decoration: none;
 }
 
@@ -56,7 +57,7 @@ a:hover {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Raleway", sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 /*--------------------------------------------------------------
@@ -102,8 +103,12 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0;
   margin: 0;
 }
-#header :has(.social-links) {
+#header #profile {
   margin-top: 40px;
+}
+#header #profile h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
 }
 #header .social-links {
   display: flex;
@@ -122,6 +127,11 @@ h1, h2, h3, h4, h5, h6 {
   width: max-content;
   padding: 10px 5px;
   height: 40px;
+}
+#header .social-links .cv-link {
+  border-radius: 20px;
+  padding: 10px 14px;
+  gap: 6px;
 }
 #header .social-links a:hover {
   background: var(--custom-vivid);
@@ -156,7 +166,7 @@ h1, h2, h3, h4, h5, h6 {
   right: 0;
   background: rgba(0, 0, 0, 0.9);
 }
-#header.header-top .social-links, #header.header-top h2 {
+#header.header-top #profile, #header.header-top h2 {
   display: none;
 }
 #header.header-top h1 {
@@ -165,6 +175,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 #header.header-top .container {
   display: flex;
+  flex-direction: row;
   align-items: center;
 }
 #header.header-top .navbar {
@@ -175,7 +186,7 @@ h1, h2, h3, h4, h5, h6 {
     height: 60px;
   }
   #header.header-top h1 {
-    font-size: 26px;
+    font-size: 24px;
   }
 }
 
@@ -370,7 +381,7 @@ section .container {
 .about-me .content h3 {
   font-weight: 700;
   font-size: 26px;
-  color: var(--custom-vivid);
+  color: var(--custom-text);
 }
 .about-me .content ul {
   list-style: none;
@@ -387,7 +398,7 @@ section .container {
 .about-me .content ul i {
   font-size: 16px;
   margin-right: 5px;
-  color: var(--custom-vivid);
+  color: var(--custom-text);
   line-height: 0;
 }
 .about-me .content p:last-child {
@@ -428,7 +439,7 @@ section .container {
 .counts .count-box p {
   padding: 0;
   margin: 0;
-  font-family: "Raleway", sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 14px;
 }
 
@@ -453,6 +464,52 @@ section .container {
 .skills .progress .skill .val {
   float: right;
   font-style: normal;
+}
+.skill-groups .skill-group {
+  height: 100%;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.skill-groups h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.skill-groups .skill-group ul, .skill-groups .certificates {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.skill-groups .skill-group li {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--custom-dark);
+}
+.skill-groups .certificates-title {
+  margin-top: 30px;
+}
+.skill-groups .certificates {
+  gap: 10px 30px;
+}
+.skill-groups .certificates i {
+  color: var(--custom-text);
+  margin-right: 6px;
+}
+.languages ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 48px;
+}
+.languages li span {
+  color: rgba(255, 255, 255, 0.8);
+  margin-left: 6px;
 }
 .skills .progress-bar-wrap {
   background: rgba(255, 255, 255, 0.2);
@@ -576,12 +633,12 @@ section .container {
   position: relative;
 }
 .resume .resume-item h4 {
-  line-height: 18px;
+  line-height: 24px;
   font-size: 18px;
   font-weight: 600;
   text-transform: uppercase;
   font-family: "Poppins", sans-serif;
-  color: var(--custom-vivid);
+  color: var(--custom-text);
   margin-bottom: 10px;
 }
 .resume .resume-item h5 {
@@ -714,7 +771,7 @@ section .container {
   border-radius: 4px;
 }
 .portfolio #portfolio-flters li:hover{
-  background: var(--custom-light);
+  background: var(--custom-dark);
 }
 .portfolio #portfolio-flters li.filter-active {
   background: var(--custom-vivid);
@@ -723,8 +780,8 @@ section .container {
   margin-right: 0;
 }
 .portfolio .portfolio-wrap {
-  width: 344px;
-  height: 170px;
+  width: 100%;
+  height: 190px;
   transition: 0.3s;
   position: relative;
   overflow: hidden;
@@ -732,9 +789,10 @@ section .container {
   background: rgba(0, 0, 0, 0.6);
 }
 .portfolio .portfolio-wrap img {
-  width: 344px;
-  height: 170px;
-  object-fit:scale:fill ;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 .portfolio .portfolio-wrap::before {
   content: "";
@@ -748,91 +806,43 @@ section .container {
   z-index: 2;
   opacity: 0;
 }
-.portfolio .portfolio-wrap .portfolio-info {
-  opacity: 0;
-  position: absolute;
+.portfolio .portfolio-wrap:hover::before, .portfolio .portfolio-wrap:focus-within::before {
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  text-align: center;
+  opacity: 1;
+}
+.portfolio .portfolio-links a:first-child {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 3;
-  transition: all ease-in-out 0.3s;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-}
-.portfolio .portfolio-wrap .portfolio-info::before {
-  display: block;
-  content: "";
-  width: 48px;
-  height: 48px;
-  position: absolute;
-  top: 35px;
-  left: 35px;
-  border-top: 3px solid #fff;
-  border-left: 3px solid #fff;
-  transition: all 0.5s ease 0s;
-  z-index: 9994;
-}
-.portfolio .portfolio-wrap .portfolio-info::after {
-  display: block;
-  content: "";
-  width: 48px;
-  height: 48px;
-  position: absolute;
-  bottom: 35px;
-  right: 35px;
-  border-bottom: 3px solid #fff;
-  border-right: 3px solid #fff;
-  transition: all 0.5s ease 0s;
-  z-index: 9994;
-}
-.portfolio .portfolio-wrap .portfolio-info h4 {
-  font-size: 20px;
+  font-size: 32px;
   color: #fff;
-  font-weight: 600;
-  padding: 0 1.5em;
 }
-.portfolio .portfolio-wrap .portfolio-info p {
-  color: #ffffff;
-  font-size: 14px;
-  text-transform: uppercase;
-  padding: 0 2em;
-  margin: 0;
-}
-.portfolio .portfolio-wrap .portfolio-links {
-  text-align: center;
-  z-index: 4;
-}
-.portfolio .portfolio-wrap .portfolio-links a {
-  color: #fff;
-  margin: 0 2px;
-  font-size: 28px;
-  display: inline-block;
+.portfolio .portfolio-links a:first-child i {
+  opacity: 0;
   transition: 0.3s;
 }
-.portfolio .portfolio-wrap .portfolio-links a:hover {
-  color: var(--custom-light);
-}
-.portfolio .portfolio-wrap:hover::before {
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+.portfolio .portfolio-wrap:hover .portfolio-links i, .portfolio .portfolio-links a:focus i {
   opacity: 1;
 }
-.portfolio .portfolio-wrap:hover .portfolio-info {
-  opacity: 1;
+
+.portfolio .portfolio-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 14px 0 6px;
 }
-.portfolio .portfolio-wrap:hover .portfolio-info::before {
-  top: 15px;
-  left: 15px;
-}
-.portfolio .portfolio-wrap:hover .portfolio-info::after {
-  bottom: 15px;
-  right: 15px;
+.portfolio .portfolio-text {
+  font-size: 15px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .portfolio .portfolio-links-gallery a:empty {
@@ -847,29 +857,21 @@ section .container {
   list-style: none;
   padding: 0;
   margin: 10px auto 0;
-  width: 344px;
-  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  justify-content: flex-end;
 }
 .portfolio .portfolio-tags li {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: #fff;
-  background: rgba(12, 67, 116, 0.55);
+  background: var(--custom-dark);
   border: 1px solid rgba(12, 67, 116, 0.7);
   padding: 2px 9px;
   border-radius: 999px;
   text-transform: uppercase;
   line-height: 1.6;
-  opacity: 0.85;
-  transition: opacity 0.2s ease;
-}
-.portfolio .portfolio-tags li:hover {
-  opacity: 1;
 }
 
 .glightbox-clean .gdesc-inner .gslide-desc,
@@ -954,7 +956,7 @@ section .container {
 }
 .contact .info-box i.bx {
   font-size: 24px;
-  color: var(--custom-vivid);
+  color: var(--custom-text);
   border-radius: 50%;
   padding: 14px;
   float: left;
@@ -962,7 +964,7 @@ section .container {
 }
 .contact .info-box h3 {
   font-size: 20px;
-  color: rgba(255, 255, 255, 0.5);
+  color: #fff;
   font-weight: 700;
   margin: 10px 0 8px 68px;
 }
@@ -970,7 +972,7 @@ section .container {
   padding: 0;
   color: #fff;
   line-height: 24px;
-  font-size: 14px;
+  font-size: 16px;
   margin: 0 0 0 68px;
 }
 .contact .info-box .social-links {
@@ -1102,29 +1104,9 @@ section .container {
 # Credits
 --------------------------------------------------------------*/
 .credits {
-  position: fixed;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  padding: 15px;
-  text-align: right;
+  margin: 40px 0 0;
   font-size: 13px;
-  color: #fff;
-  z-index: 999999;
-  background: rgba(0, 0, 0, 0.8);
-}
-@media (max-width: 992px) {
-  .credits {
-    text-align: center;
-    padding: 10px;
-  }
-}
-.credits a {
-  color: var(--custom-vivid);
-  transition: 0.3s;
-}
-.credits a:hover {
-  color: #fff;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .dropdown {
